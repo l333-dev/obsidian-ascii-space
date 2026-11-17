@@ -1,0 +1,9 @@
+{
+	"id": "glyph-orbit",
+	"name": "Glyph Orbit",
+	"version": "0.1.0",
+	"minAppVersion": "1.15.1",
+	"description": "Ambient ASCII space animation behind the Obsidian workspace.",
+	"author": "",
+	"isDesktopOnly": false
+}
