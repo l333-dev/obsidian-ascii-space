@@ -3,9 +3,14 @@ const DEFAULT_FONT_FAMILY =
 const DEFAULT_FONT_SIZE = 14;
 const DEFAULT_GLYPH_COLOR = "rgba(128, 128, 128, 0.35)";
 
+export interface GridLayerOutput {
+	readonly buffer: readonly string[];
+	readonly color: string;
+}
+
 /**
  * Character-cell grid backed by an HTML5 2D canvas.
- * Keeps character buffer state separate from plugin lifecycle so scenes can draw onto it later.
+ * Keeps character buffer state separate from plugin lifecycle so scenes and layers can draw onto it.
  */
 export class AsciiGrid {
 	readonly canvas: HTMLCanvasElement;
@@ -21,6 +26,8 @@ export class AsciiGrid {
 
 	private fontFamily = DEFAULT_FONT_FAMILY;
 	private cells: string[] = [];
+	private compositeChars: string[] = [];
+	private compositeColors: string[] = [];
 
 	constructor(canvas: HTMLCanvasElement, fontSize = DEFAULT_FONT_SIZE) {
 		const ctx = canvas.getContext("2d");
@@ -34,7 +41,7 @@ export class AsciiGrid {
 
 	/**
 	 * Resize the canvas backing store for the current viewport and devicePixelRatio,
-	 * re-measure monospace cell metrics, and allocate a fresh character buffer.
+	 * re-measure monospace cell metrics, and allocate fresh character buffers.
 	 */
 	resize(
 		viewportWidth: number,
@@ -62,12 +69,33 @@ export class AsciiGrid {
 
 		this.cols = Math.max(1, Math.floor(safeWidth / this.cellWidth));
 		this.rows = Math.max(1, Math.floor(safeHeight / this.cellHeight));
-		this.cells = new Array<string>(this.cols * this.rows).fill(" ");
+
+		const total = this.cols * this.rows;
+		this.cells = new Array<string>(total).fill(" ");
+		this.compositeChars = new Array<string>(total).fill(" ");
+		this.compositeColors = new Array<string>(total).fill("");
+	}
+
+	allocateBuffer(): string[] {
+		return new Array<string>(this.cols * this.rows).fill(" ");
+	}
+
+	useBuffer(buffer: string[]): void {
+		const total = this.cols * this.rows;
+		if (buffer.length !== total) {
+			buffer.length = total;
+			buffer.fill(" ");
+		}
+		this.cells = buffer;
 	}
 
 	clear(fill = " "): void {
 		const ch = fill.length > 0 ? fill[0] : " ";
 		this.cells.fill(ch);
+	}
+
+	clearCanvas(): void {
+		this.ctx.clearRect(0, 0, this.viewportWidth, this.viewportHeight);
 	}
 
 	set(col: number, row: number, ch: string): void {
@@ -95,72 +123,88 @@ export class AsciiGrid {
 	}
 
 	/**
-	 * Resolve text color from `--glyph-orbit-color`, falling back to Obsidian's `--text-faint`.
+	 * Resolve text color from an optional layer CSS variable, falling back to
+	 * `--glyph-orbit-color` and then Obsidian's `--text-faint`.
 	 * Assigning to `canvas.style.color` lets the browser resolve nested CSS `var(...)` values
 	 * into a concrete color string that `ctx.fillStyle` can consume.
 	 */
-	resolveColor(): string {
+	resolveColor(colorVar?: string): string {
 		const styles = getComputedStyle(this.canvas);
-		const custom = styles.getPropertyValue("--glyph-orbit-color").trim();
-		const faint = styles.getPropertyValue("--text-faint").trim();
+		const normalizedVar = colorVar?.trim()
+			? colorVar.trim().startsWith("--")
+				? colorVar.trim()
+				: `--${colorVar.trim()}`
+			: null;
 
-		if (custom) {
-			this.canvas.style.color = "var(--glyph-orbit-color)";
-		} else if (faint) {
-			this.canvas.style.color = "var(--text-faint)";
-		} else {
-			this.canvas.style.color = DEFAULT_GLYPH_COLOR;
+		const candidates = normalizedVar
+			? [normalizedVar, "--glyph-orbit-color", "--text-faint"]
+			: ["--glyph-orbit-color", "--text-faint"];
+
+		let matchedVar: string | null = null;
+		for (const varName of candidates) {
+			if (styles.getPropertyValue(varName).trim()) {
+				matchedVar = varName;
+				break;
+			}
 		}
 
+		this.canvas.style.color = matchedVar ? `var(${matchedVar})` : DEFAULT_GLYPH_COLOR;
 		const resolved = getComputedStyle(this.canvas).color.trim();
 		return resolved || DEFAULT_GLYPH_COLOR;
 	}
 
 	render(color: string = this.resolveColor()): void {
-		this.ctx.clearRect(0, 0, this.viewportWidth, this.viewportHeight);
+		this.renderLayers([{ buffer: this.cells, color }]);
+	}
+
+	/**
+	 * Composite layers from bottom (index 0) to top and draw non-space glyphs to the canvas.
+	 * Spaces (" ") are treated as transparent so lower layers remain visible underneath.
+	 */
+	renderLayers(layers: ReadonlyArray<GridLayerOutput>): void {
+		const total = this.cols * this.rows;
+		if (this.compositeChars.length !== total) {
+			this.compositeChars = new Array<string>(total).fill(" ");
+			this.compositeColors = new Array<string>(total).fill("");
+		} else {
+			this.compositeChars.fill(" ");
+			this.compositeColors.fill("");
+		}
+
+		for (const layer of layers) {
+			const buf = layer.buffer;
+			const limit = Math.min(total, buf.length);
+			for (let i = 0; i < limit; i++) {
+				const ch = buf[i];
+				if (ch && ch !== " ") {
+					this.compositeChars[i] = ch;
+					this.compositeColors[i] = layer.color;
+				}
+			}
+		}
+
+		this.clearCanvas();
 		this.ctx.font = `${this.fontSize}px ${this.fontFamily}`;
-		this.ctx.fillStyle = color;
 		this.ctx.textBaseline = "top";
 		this.ctx.textAlign = "left";
 
+		let activeColor = "";
 		for (let row = 0; row < this.rows; row++) {
 			const rowOffset = row * this.cols;
 			const y = row * this.cellHeight;
 			for (let col = 0; col < this.cols; col++) {
-				const ch = this.cells[rowOffset + col];
+				const idx = rowOffset + col;
+				const ch = this.compositeChars[idx];
 				if (ch === " ") {
 					continue;
+				}
+				const color = this.compositeColors[idx];
+				if (color !== activeColor) {
+					this.ctx.fillStyle = color;
+					activeColor = color;
 				}
 				this.ctx.fillText(ch, col * this.cellWidth, y);
 			}
 		}
 	}
-}
-
-/**
- * Fill the grid with a static starfield sample pattern for scaffold verification.
- */
-export function fillPlaceholderPattern(grid: AsciiGrid): void {
-	grid.clear();
-
-	for (let row = 0; row < grid.rows; row++) {
-		for (let col = 0; col < grid.cols; col++) {
-			// Deterministic spatial hash avoids jitter across window resizes.
-			const hash = (((col + 1) * 73856093) ^ ((row + 1) * 19349663)) >>> 0;
-			const bucket = hash % 256;
-			if (bucket < 4) {
-				grid.set(col, row, ".");
-			} else if (bucket === 4) {
-				grid.set(col, row, "*");
-			}
-		}
-	}
-
-	const label = "GLYPH ORBIT";
-	const labelRow = Math.max(0, grid.rows - 3);
-	const labelCol = Math.max(0, grid.cols - label.length - 4);
-	for (let i = -1; i <= label.length; i++) {
-		grid.set(labelCol + i, labelRow, " ");
-	}
-	grid.writeText(labelCol, labelRow, label);
 }
