@@ -130,9 +130,12 @@
 }
 
 /* --- Single Backmost Background & Transparent Workspace Chrome --- */
-body.theme-dark,
-.theme-dark .app-container {
+body.theme-dark {
 	background-color: var(--glyph-orbit-bg);
+}
+
+.theme-dark .app-container {
+	background-color: transparent;
 }
 
 .theme-dark .workspace,
@@ -252,4 +255,45 @@ body.theme-dark,
 /* Keep selected text visible inside the column */
 .theme-dark ::selection {
 	background-color: var(--glyph-orbit-selection);
+}
+
+/* --- Background ASCII Art (Static) --- */
+body.theme-dark::before,
+body.theme-dark::after {
+	position: fixed;
+	right: 24px;
+	bottom: 28px;
+	z-index: -1;
+	pointer-events: none;
+	user-select: none;
+	white-space: pre;
+	font-family: var(--font-monospace);
+	font-size: 12px;
+	font-weight: 400;
+	font-style: normal;
+	line-height: 1.2;
+	letter-spacing: 0;
+	font-variant-ligatures: none;
+}
+
+body.theme-dark::before {
+	color: var(--glyph-orbit-star);
+	content: "                *                         .                 \A                          .       +                          \A          .                                                 .\A                                                  .          \A                                                             \A             +               .                               \A                                                             \A .                                                          +\A                                                             \A                                                             \A         +                                                   \A  .                                                          \A                                                             \A                                                             \A                                                             \A      .                                                      \A                                                             \A                                                           + \A                                                   +         \A    +                                    +                   \A             .                                               \A                                                             \A                                    +                        \A                                                    .      + ";
+}
+
+body.theme-dark::after {
+	color: var(--glyph-orbit-planet);
+	content: "                                                            \A                                                             \A                                                             \A                                                             \A                                                             \A                                                             \A                                                             \A                               @@@@##*+=--~~~~~~~~~~~~~      \A                             @@@@@@@@#++====-------------~   \A                           #@@@@@##**+++===--:     ~~-----~  \A                        ~-@@@@###****+++===--:.      ~----~  \A                    ~~===@@@@@@@@##***++++=-:...    ~---~~   \A                  ~===~~ @@@@@@####***++=-:::...  ~----~     \A                ~===~~   +*#****+++==----:::...~----~        \A              ~-===~      +++++========--::~~---~~           \A              ~-===-~      ++++++++==~~~----~~               \A              ~~-=====-~~~~~~~~--===--~~~....                \A                 ~~~~--------~~~~~........                   \A                                                             \A                                                             \A                                                             \A                                                             \A                                                             \A                                                             ";
+}
+
+@media (max-width: 1100px) {
+	body.theme-dark::before,
+	body.theme-dark::after {
+		display: none;
+	}
+}
+
+body.theme-dark.is-mobile::before,
+body.theme-dark.is-mobile::after {
+	display: none;
 }
