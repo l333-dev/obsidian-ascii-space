@@ -31,6 +31,9 @@
 	--glyph-orbit-planet: rgba(223, 177, 107, 0.42);
 	--glyph-orbit-ring: rgba(223, 177, 107, 0.5);
 
+	/* Note footer ASCII art (T10) */
+	--glyph-orbit-footer: rgba(223, 177, 107, 0.65);
+
 	/* --- Obsidian Core Background & Surface Variables --- */
 	--background-primary: var(--glyph-orbit-bg);
 	--background-primary-alt: var(--glyph-orbit-column-bg);
@@ -311,4 +314,25 @@ body.theme-dark::after {
 body.theme-dark.is-mobile::before,
 body.theme-dark.is-mobile::after {
 	display: none;
+}
+
+/* --- Note Footer ASCII Art --- */
+.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer::after,
+.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller > .cm-sizer::after {
+	content: "         .    _____     *      \A             ,'@@#*+'.   .--.   \A        .  ,~ @##*+=- `~-' ,'   \A          (  ~======---..-'  +  \A           `-. `._____.'   .    \A                                \A    -- end of transmission --   ";
+	display: block;
+	flex-shrink: 0;
+	margin-top: 3em;
+	text-align: center;
+	white-space: pre;
+	font-family: var(--font-monospace);
+	font-size: 11px;
+	font-weight: 400;
+	font-style: normal;
+	line-height: 1.25;
+	letter-spacing: 0;
+	font-variant-ligatures: none;
+	color: var(--glyph-orbit-footer);
+	pointer-events: none;
+	user-select: none;
 }
