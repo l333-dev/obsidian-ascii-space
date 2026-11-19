@@ -34,6 +34,9 @@
 	/* Note footer ASCII art (T10) */
 	--glyph-orbit-footer: rgba(223, 177, 107, 0.65);
 
+	/* ASCII decoration marks (T11) */
+	--glyph-orbit-mark: #918474;
+
 	/* --- Obsidian Core Background & Surface Variables --- */
 	--background-primary: var(--glyph-orbit-bg);
 	--background-primary-alt: var(--glyph-orbit-column-bg);
@@ -335,4 +338,230 @@ body.theme-dark.is-mobile::after {
 	color: var(--glyph-orbit-footer);
 	pointer-events: none;
 	user-select: none;
+}
+
+/* --- ASCII Marks: Headings, HR, Quote, Lists, Checkboxes --- */
+
+/* 1. Headings (# .. ###### in left margin, avoiding collapse arrow & active line) */
+.theme-dark .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.theme-dark .markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6).hmd-inactive-line:not(.cm-active) {
+	position: relative;
+}
+
+.theme-dark .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+.theme-dark .markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6).hmd-inactive-line:not(.cm-active)::before {
+	position: absolute;
+	right: calc(100% + 20px);
+	top: 50%;
+	transform: translateY(-50%);
+	font-family: var(--font-monospace);
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: 0;
+	color: var(--glyph-orbit-mark);
+	pointer-events: none;
+	user-select: none;
+	white-space: nowrap;
+}
+
+.theme-dark .markdown-rendered h1::before,
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1.hmd-inactive-line:not(.cm-active)::before {
+	content: "#";
+}
+
+.theme-dark .markdown-rendered h2::before,
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2.hmd-inactive-line:not(.cm-active)::before {
+	content: "##";
+}
+
+.theme-dark .markdown-rendered h3::before,
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3.hmd-inactive-line:not(.cm-active)::before {
+	content: "###";
+}
+
+.theme-dark .markdown-rendered h4::before,
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4.hmd-inactive-line:not(.cm-active)::before {
+	content: "####";
+}
+
+.theme-dark .markdown-rendered h5::before,
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5.hmd-inactive-line:not(.cm-active)::before {
+	content: "#####";
+}
+
+.theme-dark .markdown-rendered h6::before,
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6.hmd-inactive-line:not(.cm-active)::before {
+	content: "######";
+}
+
+/* Mobile left margins are narrow: tuck heading marks closer and tighter so they stay visible */
+.theme-dark.is-mobile .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+.theme-dark.is-mobile .markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6).hmd-inactive-line:not(.cm-active)::before {
+	right: 100%;
+	padding-right: 0.25em;
+	font-size: 9px;
+	letter-spacing: -0.18em;
+}
+
+/* 2. Horizontal Rules (-=-=-=-... across line width) */
+.theme-dark .markdown-rendered hr {
+	border: none;
+	background: none;
+	height: 1.4em;
+	overflow: hidden;
+}
+
+.theme-dark .markdown-rendered hr::after {
+	content: "-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=";
+	display: block;
+	width: 100%;
+	overflow: hidden;
+	white-space: nowrap;
+	font-family: var(--font-monospace);
+	font-size: 12px;
+	line-height: 1.4em;
+	color: var(--glyph-orbit-mark);
+	pointer-events: none;
+	user-select: none;
+}
+
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-hr.hmd-inactive-line:not(.cm-active) {
+	position: relative;
+	overflow: hidden;
+}
+
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-hr.hmd-inactive-line:not(.cm-active) hr {
+	border-color: transparent;
+	background: none;
+	opacity: 0;
+}
+
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-hr.hmd-inactive-line:not(.cm-active)::after {
+	content: "-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=";
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	overflow: hidden;
+	white-space: nowrap;
+	font-family: var(--font-monospace);
+	font-size: 12px;
+	color: var(--glyph-orbit-mark);
+	pointer-events: none;
+	user-select: none;
+}
+
+/* 3. Blockquotes (> marks replacing left border, per-line in both modes) */
+.theme-dark .markdown-rendered blockquote {
+	position: relative;
+	border-inline-start: none;
+}
+
+.theme-dark .markdown-rendered blockquote::before {
+	content: ">\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	inset-inline-start: 0.15em;
+	width: 1em;
+	overflow: hidden;
+	white-space: pre;
+	font-family: var(--font-monospace);
+	font-size: 1em;
+	line-height: inherit;
+	color: var(--glyph-orbit-mark);
+	pointer-events: none;
+	user-select: none;
+}
+
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote.hmd-inactive-line:not(.cm-active)::before,
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote.hmd-inactive-line:not(.cm-active) .cm-blockquote-border::before {
+	content: ">\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >";
+	width: auto;
+	height: auto;
+	top: 0;
+	bottom: 0;
+	border: none;
+	background: none;
+	overflow: hidden;
+	white-space: pre;
+	font-family: var(--font-monospace);
+	font-size: 1em;
+	line-height: inherit;
+	color: var(--glyph-orbit-mark);
+	pointer-events: none;
+	user-select: none;
+}
+
+/* 4. Unordered Lists (* / - / + by nesting depth; ordered lists stay unchanged) */
+.theme-dark .markdown-rendered .list-bullet::after,
+.theme-dark .markdown-source-view.mod-cm6 .list-bullet::after {
+	content: "*";
+	width: auto;
+	height: auto;
+	border: none;
+	border-radius: 0;
+	background-color: transparent;
+	box-shadow: none;
+	font-family: var(--font-monospace);
+	font-size: 1em;
+	line-height: 1;
+	color: var(--glyph-orbit-mark);
+}
+
+.theme-dark .markdown-rendered ul ul > li > .list-bullet::after,
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line-2 .list-bullet::after {
+	content: "-";
+}
+
+.theme-dark .markdown-rendered ul ul ul > li > .list-bullet::after,
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line-3 .list-bullet::after,
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line-4 .list-bullet::after {
+	content: "+";
+}
+
+/* 5. Checkboxes ([ ] / [x], leaving three-state-checkboxes [data-task="-"] untouched) */
+.theme-dark input[type="checkbox"].task-list-item-checkbox:not([data-task="-"]) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: auto;
+	min-width: var(--checkbox-size);
+	height: var(--checkbox-size);
+	border: none;
+	border-radius: 0;
+	background-color: transparent;
+	box-shadow: none;
+	vertical-align: middle;
+}
+
+.theme-dark input[type="checkbox"].task-list-item-checkbox:not([data-task="-"]):checked {
+	border: none;
+	background-color: transparent;
+}
+
+.theme-dark input[type="checkbox"].task-list-item-checkbox:not([data-task="-"])::after {
+	content: "[ ]";
+	position: static;
+	display: inline;
+	width: auto;
+	height: auto;
+	border: none;
+	background: none;
+	-webkit-mask-image: none;
+	mask-image: none;
+	transform: none;
+	font-family: var(--font-monospace);
+	font-size: 0.9em;
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: 0;
+	white-space: pre;
+	color: var(--glyph-orbit-mark);
+}
+
+.theme-dark input[type="checkbox"].task-list-item-checkbox:not([data-task="-"]):checked::after {
+	content: "[x]";
+	color: var(--glyph-orbit-footer);
 }
