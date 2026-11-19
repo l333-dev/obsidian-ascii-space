@@ -1,0 +1,255 @@
+/* Glyph Orbit: Deep navy dark theme with an opaque blurred-edge reading column for background ASCII art. */
+
+.theme-dark {
+	/* --- Glyph Orbit Palette --- */
+	--glyph-orbit-bg: #0b1020;
+	--glyph-orbit-column-bg: #0f1528;
+	--glyph-orbit-surface: #141c33;
+	--glyph-orbit-surface-alt: #18223d;
+	--glyph-orbit-code-bg: #151d36;
+	--glyph-orbit-border: #253052;
+	--glyph-orbit-border-hover: #384875;
+
+	--glyph-orbit-text: #e8e2d4;
+	--glyph-orbit-text-bold: #f3ede0;
+	--glyph-orbit-text-italic: #d6d0c4;
+	--glyph-orbit-text-muted: #a8adc2;
+	--glyph-orbit-text-faint: #7c84a3;
+
+	--glyph-orbit-amber: #dfb16b;
+	--glyph-orbit-amber-bright: #ecc68a;
+	--glyph-orbit-cyan: #7cc6d4;
+	--glyph-orbit-cyan-bright: #9ad7e3;
+	--glyph-orbit-green: #85c79a;
+	--glyph-orbit-red: #e57a7a;
+	--glyph-orbit-purple: #d7a4d6;
+
+	--glyph-orbit-selection: rgba(124, 198, 212, 0.25);
+
+	/* Reserved for T9 background ASCII art */
+	--glyph-orbit-star: rgba(124, 198, 212, 0.22);
+	--glyph-orbit-planet: rgba(223, 177, 107, 0.2);
+	--glyph-orbit-ring: rgba(223, 177, 107, 0.28);
+
+	/* --- Obsidian Core Background & Surface Variables --- */
+	--background-primary: var(--glyph-orbit-bg);
+	--background-primary-alt: var(--glyph-orbit-column-bg);
+	--background-secondary: var(--glyph-orbit-surface);
+	--background-secondary-alt: var(--glyph-orbit-surface-alt);
+	--background-modifier-hover: rgba(124, 198, 212, 0.1);
+	--background-modifier-active-hover: rgba(124, 198, 212, 0.16);
+	--background-modifier-border: var(--glyph-orbit-border);
+	--background-modifier-border-hover: var(--glyph-orbit-border-hover);
+	--background-modifier-border-focus: var(--glyph-orbit-amber);
+	--background-modifier-form-field: var(--glyph-orbit-surface);
+	--background-modifier-cover: rgba(6, 9, 19, 0.72);
+	--background-modifier-box-shadow: rgba(3, 5, 12, 0.55);
+	--background-modifier-error: var(--glyph-orbit-red);
+	--background-modifier-error-hover: #ec9292;
+	--background-modifier-success: var(--glyph-orbit-green);
+	--divider-color: var(--glyph-orbit-border);
+	--divider-color-hover: var(--glyph-orbit-amber);
+
+	/* --- Text & Contrast --- */
+	--text-normal: var(--glyph-orbit-text);
+	--text-muted: var(--glyph-orbit-text-muted);
+	--text-faint: var(--glyph-orbit-text-faint);
+	--text-on-accent: var(--glyph-orbit-bg);
+	--text-on-accent-inverted: var(--glyph-orbit-text);
+	--text-error: var(--glyph-orbit-red);
+	--text-success: var(--glyph-orbit-green);
+	--text-warning: var(--glyph-orbit-amber);
+	--text-accent: var(--glyph-orbit-amber);
+	--text-accent-hover: var(--glyph-orbit-amber-bright);
+	--text-selection: var(--glyph-orbit-selection);
+	--text-highlight-bg: rgba(223, 177, 107, 0.24);
+	--text-highlight-bg-active: rgba(223, 177, 107, 0.42);
+
+	/* --- Links & Interactive Accents --- */
+	--link-color: var(--glyph-orbit-cyan);
+	--link-color-hover: var(--glyph-orbit-cyan-bright);
+	--link-external-color: var(--glyph-orbit-cyan);
+	--link-external-color-hover: var(--glyph-orbit-cyan-bright);
+	--link-unresolved-color: var(--glyph-orbit-text-muted);
+	--link-unresolved-opacity: 0.78;
+	--interactive-normal: var(--glyph-orbit-surface);
+	--interactive-hover: var(--glyph-orbit-surface-alt);
+	--interactive-accent: var(--glyph-orbit-amber);
+	--interactive-accent-hover: var(--glyph-orbit-amber-bright);
+	--interactive-accent-hsl: 36, 65%, 65%;
+
+	/* --- Typography Accents (Headings, Bold, Tags, Blockquote) --- */
+	--h1-color: var(--glyph-orbit-amber-bright);
+	--h2-color: var(--glyph-orbit-amber);
+	--h3-color: var(--glyph-orbit-cyan-bright);
+	--h4-color: var(--glyph-orbit-cyan);
+	--h5-color: var(--glyph-orbit-text-bold);
+	--h6-color: var(--glyph-orbit-text-muted);
+	--bold-color: var(--glyph-orbit-text-bold);
+	--italic-color: var(--glyph-orbit-text-italic);
+
+	--tag-color: var(--glyph-orbit-amber-bright);
+	--tag-background: rgba(223, 177, 107, 0.14);
+	--tag-background-hover: rgba(223, 177, 107, 0.24);
+	--tag-border-color: rgba(223, 177, 107, 0.28);
+
+	--blockquote-border-color: var(--glyph-orbit-amber);
+	--blockquote-background-color: rgba(20, 28, 51, 0.65);
+
+	--checkbox-color: var(--glyph-orbit-amber);
+	--checkbox-color-hover: var(--glyph-orbit-amber-bright);
+	--checkbox-border-color: var(--glyph-orbit-text-faint);
+	--checkbox-border-color-hover: var(--glyph-orbit-amber);
+
+	/* --- Code & Syntax --- */
+	--code-background: var(--glyph-orbit-code-bg);
+	--code-normal: var(--glyph-orbit-text);
+	--code-comment: #858ead;
+	--code-function: var(--glyph-orbit-cyan);
+	--code-keyword: var(--glyph-orbit-amber);
+	--code-property: var(--glyph-orbit-cyan-bright);
+	--code-punctuation: var(--glyph-orbit-text-muted);
+	--code-string: #98c9a3;
+	--code-tag: var(--glyph-orbit-amber-bright);
+	--code-value: var(--glyph-orbit-purple);
+	--code-operator: var(--glyph-orbit-text-muted);
+
+	/* --- Tables --- */
+	--table-background: var(--glyph-orbit-column-bg);
+	--table-header-background: var(--glyph-orbit-surface);
+	--table-header-background-hover: var(--glyph-orbit-surface-alt);
+	--table-row-even-background: var(--glyph-orbit-column-bg);
+	--table-row-odd-background: var(--glyph-orbit-surface);
+	--table-row-background-hover: var(--glyph-orbit-surface-alt);
+	--table-border-color: var(--glyph-orbit-border);
+
+	/* --- Scrollbars --- */
+	--scrollbar-bg: transparent;
+	--scrollbar-thumb-bg: rgba(168, 173, 194, 0.22);
+	--scrollbar-active-thumb-bg: rgba(223, 177, 107, 0.42);
+}
+
+/* --- Single Backmost Background & Transparent Workspace Chrome --- */
+body.theme-dark,
+.theme-dark .app-container {
+	background-color: var(--glyph-orbit-bg);
+}
+
+.theme-dark .workspace,
+.theme-dark .workspace-ribbon,
+.theme-dark .workspace-split,
+.theme-dark .workspace-split.mod-root,
+.theme-dark .workspace-split.mod-left-split,
+.theme-dark .workspace-split.mod-right-split,
+.theme-dark .workspace-tabs,
+.theme-dark .workspace-tab-container,
+.theme-dark .workspace-tab-header-container,
+.theme-dark .workspace-leaf,
+.theme-dark .workspace-leaf-content,
+.theme-dark .view-header,
+.theme-dark .view-content,
+.theme-dark .workspace-sidedock-vault-profile,
+.theme-dark .empty-state {
+	background-color: transparent;
+}
+
+.theme-dark .workspace-tab-header.is-active {
+	background-color: var(--glyph-orbit-surface);
+}
+
+/* --- Opaque Blurred-Edge Reading Column --- */
+.theme-dark .markdown-source-view.mod-cm6,
+.theme-dark .markdown-source-view.mod-cm6 .cm-editor,
+.theme-dark .markdown-source-view.mod-cm6 .cm-gutters {
+	background-color: transparent;
+}
+
+.theme-dark .markdown-source-view.mod-cm6 .cm-scroller,
+.theme-dark .markdown-preview-view {
+	background-color: transparent;
+	padding-top: 0;
+	padding-bottom: 0;
+}
+
+.theme-dark .markdown-source-view.mod-cm6 .cm-sizer,
+.theme-dark .markdown-preview-view .markdown-preview-sizer {
+	background-color: var(--glyph-orbit-column-bg);
+	box-shadow:
+		0 0 36px 16px var(--glyph-orbit-column-bg),
+		0 0 72px 32px var(--glyph-orbit-column-bg);
+	min-height: 100%;
+	box-sizing: border-box;
+	padding-top: var(--file-margins-top, 32px);
+	padding-bottom: var(--file-margins-bottom, 48px);
+}
+
+/* Prevent oversized shadow and full-pane height inside embeds and popovers */
+.theme-dark .markdown-embed .markdown-preview-view .markdown-preview-sizer,
+.theme-dark .popover .markdown-preview-view .markdown-preview-sizer {
+	box-shadow: none;
+	min-height: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+}
+
+/* --- Opaque Code Blocks & Tables --- */
+.theme-dark .markdown-rendered pre,
+.theme-dark .markdown-rendered code,
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock,
+.theme-dark .markdown-source-view.mod-cm6 .cm-inline-code {
+	background-color: var(--code-background);
+}
+
+.theme-dark .markdown-rendered table,
+.theme-dark .cm-table-widget table {
+	background-color: var(--table-background);
+}
+
+.theme-dark .markdown-rendered th,
+.theme-dark .cm-table-widget th {
+	background-color: var(--table-header-background);
+}
+
+.theme-dark .markdown-rendered td,
+.theme-dark .cm-table-widget td {
+	background-color: var(--table-background);
+}
+
+.theme-dark .markdown-rendered tbody tr:nth-child(odd) td,
+.theme-dark .cm-table-widget tbody tr:nth-child(odd) td {
+	background-color: var(--table-row-odd-background);
+}
+
+/* --- Opaque Canvas View --- */
+.theme-dark .workspace-leaf-content[data-type="canvas"],
+.theme-dark .workspace-leaf-content[data-type="canvas"] .view-content,
+.theme-dark .canvas-wrapper {
+	background-color: var(--glyph-orbit-bg);
+}
+
+/* --- Opaque Overlays, Settings, Modals, Menus & Chrome --- */
+.theme-dark .modal,
+.theme-dark .modal.mod-settings,
+.theme-dark .vertical-tab-content-container,
+.theme-dark .prompt,
+.theme-dark .suggestion-container,
+.theme-dark .menu,
+.theme-dark .popover,
+.theme-dark .hover-popover,
+.theme-dark .tooltip,
+.theme-dark .notice,
+.theme-dark .document-search-container {
+	background-color: var(--glyph-orbit-surface);
+	border-color: var(--glyph-orbit-border);
+}
+
+.theme-dark .vertical-tab-header,
+.theme-dark .status-bar {
+	background-color: var(--glyph-orbit-bg);
+	border-color: var(--glyph-orbit-border);
+}
+
+/* Keep selected text visible inside the column */
+.theme-dark ::selection {
+	background-color: var(--glyph-orbit-selection);
+}
