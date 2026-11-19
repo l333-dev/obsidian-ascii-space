@@ -15,6 +15,7 @@
 	--glyph-orbit-text-italic: #d6d0c4;
 	--glyph-orbit-text-muted: #a8adc2;
 	--glyph-orbit-text-faint: #7c84a3;
+	--glyph-orbit-on-accent: var(--glyph-orbit-bg);
 
 	--glyph-orbit-amber: #dfb16b;
 	--glyph-orbit-amber-bright: #ecc68a;
@@ -22,19 +23,37 @@
 	--glyph-orbit-cyan-bright: #9ad7e3;
 	--glyph-orbit-green: #85c79a;
 	--glyph-orbit-red: #e57a7a;
+	--glyph-orbit-red-hover: #ec9292;
 	--glyph-orbit-purple: #d7a4d6;
 
 	--glyph-orbit-selection: rgba(124, 198, 212, 0.25);
+	--glyph-orbit-hover: rgba(124, 198, 212, 0.1);
+	--glyph-orbit-active-hover: rgba(124, 198, 212, 0.16);
+	--glyph-orbit-cover: rgba(6, 9, 19, 0.72);
+	--glyph-orbit-shadow: rgba(3, 5, 12, 0.55);
+	--glyph-orbit-highlight-bg: rgba(223, 177, 107, 0.24);
+	--glyph-orbit-highlight-bg-active: rgba(223, 177, 107, 0.42);
+	--glyph-orbit-accent-hsl: 36, 65%, 65%;
+	--glyph-orbit-tag-bg: rgba(223, 177, 107, 0.14);
+	--glyph-orbit-tag-bg-hover: rgba(223, 177, 107, 0.24);
+	--glyph-orbit-tag-border: rgba(223, 177, 107, 0.28);
+	--glyph-orbit-blockquote-bg: rgba(20, 28, 51, 0.65);
+	--glyph-orbit-code-comment: #858ead;
+	--glyph-orbit-code-string: #98c9a3;
+	--glyph-orbit-scrollbar-thumb: rgba(168, 173, 194, 0.22);
+	--glyph-orbit-scrollbar-thumb-active: rgba(223, 177, 107, 0.42);
 
 	/* Reserved for T9 background ASCII art */
 	--glyph-orbit-star: rgba(124, 198, 212, 0.45);
 	--glyph-orbit-planet: rgba(223, 177, 107, 0.42);
 	--glyph-orbit-ring: rgba(223, 177, 107, 0.5);
 
-	/* Planet gradient & workspace starfield (T12) */
+	/* Planet gradient, glow & workspace starfield (T12) */
 	--glyph-orbit-planet-lit: rgba(247, 223, 184, 0.72);
 	--glyph-orbit-planet-mid: var(--glyph-orbit-planet);
 	--glyph-orbit-planet-shade: rgba(74, 94, 148, 0.24);
+	--glyph-orbit-star-shadow: 0 0 3px rgba(124, 198, 212, 0.35), 0 0 7px rgba(124, 198, 212, 0.16);
+	--glyph-orbit-planet-filter: drop-shadow(0 0 2px rgba(242, 204, 143, 0.22)) drop-shadow(0 0 6px rgba(223, 177, 107, 0.12));
 	--glyph-orbit-starfield: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='347' height='313' viewBox='0 0 347 313'%3E%3Cg font-family='monospace' font-size='10' fill='rgb(124,198,212)'%3E%3Ctext x='38' y='44' fill-opacity='0.28'%3E.%3C/text%3E%3Ctext x='142' y='28' fill-opacity='0.34'%3E+%3C/text%3E%3Ctext x='268' y='71' fill-opacity='0.24'%3E.%3C/text%3E%3Ctext x='91' y='136' fill-opacity='0.26'%3E.%3C/text%3E%3Ctext x='214' y='168' fill-opacity='0.38'%3E*%3C/text%3E%3Ctext x='312' y='194' fill-opacity='0.28'%3E.%3C/text%3E%3Ctext x='54' y='248' fill-opacity='0.32'%3E+%3C/text%3E%3Ctext x='176' y='286' fill-opacity='0.25'%3E.%3C/text%3E%3Ctext x='289' y='268' fill-opacity='0.26'%3E.%3C/text%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='421' height='389' viewBox='0 0 421 389'%3E%3Cg font-family='monospace' font-size='10' fill='rgb(124,198,212)'%3E%3Ctext x='74' y='62' fill-opacity='0.24'%3E.%3C/text%3E%3Ctext x='236' y='52' fill-opacity='0.30'%3E.%3C/text%3E%3Ctext x='368' y='118' fill-opacity='0.32'%3E+%3C/text%3E%3Ctext x='46' y='196' fill-opacity='0.28'%3E+%3C/text%3E%3Ctext x='188' y='224' fill-opacity='0.22'%3E.%3C/text%3E%3Ctext x='316' y='278' fill-opacity='0.28'%3E.%3C/text%3E%3Ctext x='128' y='342' fill-opacity='0.26'%3E.%3C/text%3E%3Ctext x='382' y='354' fill-opacity='0.34'%3E.%3C/text%3E%3C/g%3E%3C/svg%3E");
 
 	/* Note footer ASCII art (T10) */
@@ -42,22 +61,87 @@
 
 	/* ASCII decoration marks (T11) */
 	--glyph-orbit-mark: #918474;
+}
 
+.theme-light {
+	/* --- Glyph Orbit Light Palette (Star chart on warm paper) --- */
+	--glyph-orbit-bg: #ece9e0;
+	--glyph-orbit-column-bg: #f6f4ee;
+	--glyph-orbit-surface: #e4e0d5;
+	--glyph-orbit-surface-alt: #dad5c8;
+	--glyph-orbit-code-bg: #ebe7dc;
+	--glyph-orbit-border: #cbc5b6;
+	--glyph-orbit-border-hover: #a69f8f;
+
+	--glyph-orbit-text: #1a2238;
+	--glyph-orbit-text-bold: #0f1629;
+	--glyph-orbit-text-italic: #2a334d;
+	--glyph-orbit-text-muted: #4a536b;
+	--glyph-orbit-text-faint: #626a85;
+	--glyph-orbit-on-accent: var(--glyph-orbit-column-bg);
+
+	--glyph-orbit-amber: #8f5c14;
+	--glyph-orbit-amber-bright: #724609;
+	--glyph-orbit-cyan: #176878;
+	--glyph-orbit-cyan-bright: #0e4f5c;
+	--glyph-orbit-green: #256b43;
+	--glyph-orbit-red: #a83232;
+	--glyph-orbit-red-hover: #8c2424;
+	--glyph-orbit-purple: #723c78;
+
+	--glyph-orbit-selection: rgba(23, 104, 120, 0.18);
+	--glyph-orbit-hover: rgba(23, 104, 120, 0.08);
+	--glyph-orbit-active-hover: rgba(23, 104, 120, 0.14);
+	--glyph-orbit-cover: rgba(26, 34, 56, 0.45);
+	--glyph-orbit-shadow: rgba(26, 34, 56, 0.16);
+	--glyph-orbit-highlight-bg: rgba(181, 125, 38, 0.22);
+	--glyph-orbit-highlight-bg-active: rgba(181, 125, 38, 0.36);
+	--glyph-orbit-accent-hsl: 35, 76%, 32%;
+	--glyph-orbit-tag-bg: rgba(143, 92, 20, 0.11);
+	--glyph-orbit-tag-bg-hover: rgba(143, 92, 20, 0.19);
+	--glyph-orbit-tag-border: rgba(143, 92, 20, 0.28);
+	--glyph-orbit-blockquote-bg: rgba(228, 224, 213, 0.65);
+	--glyph-orbit-code-comment: #5c6580;
+	--glyph-orbit-code-string: #276b41;
+	--glyph-orbit-scrollbar-thumb: rgba(26, 34, 56, 0.18);
+	--glyph-orbit-scrollbar-thumb-active: rgba(143, 92, 20, 0.38);
+
+	/* Background ASCII art */
+	--glyph-orbit-star: rgba(23, 104, 120, 0.34);
+	--glyph-orbit-planet: rgba(143, 92, 20, 0.3);
+	--glyph-orbit-ring: rgba(143, 92, 20, 0.38);
+
+	/* Planet gradient, glow & workspace starfield */
+	--glyph-orbit-planet-lit: rgba(196, 128, 36, 0.56);
+	--glyph-orbit-planet-mid: rgba(143, 92, 20, 0.38);
+	--glyph-orbit-planet-shade: rgba(114, 128, 158, 0.24);
+	--glyph-orbit-star-shadow: none;
+	--glyph-orbit-planet-filter: none;
+	--glyph-orbit-starfield: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='347' height='313' viewBox='0 0 347 313'%3E%3Cg font-family='monospace' font-size='10' fill='rgb(23,104,120)'%3E%3Ctext x='38' y='44' fill-opacity='0.20'%3E.%3C/text%3E%3Ctext x='142' y='28' fill-opacity='0.25'%3E+%3C/text%3E%3Ctext x='268' y='71' fill-opacity='0.18'%3E.%3C/text%3E%3Ctext x='91' y='136' fill-opacity='0.19'%3E.%3C/text%3E%3Ctext x='214' y='168' fill-opacity='0.28'%3E*%3C/text%3E%3Ctext x='312' y='194' fill-opacity='0.20'%3E.%3C/text%3E%3Ctext x='54' y='248' fill-opacity='0.24'%3E+%3C/text%3E%3Ctext x='176' y='286' fill-opacity='0.18'%3E.%3C/text%3E%3Ctext x='289' y='268' fill-opacity='0.19'%3E.%3C/text%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='421' height='389' viewBox='0 0 421 389'%3E%3Cg font-family='monospace' font-size='10' fill='rgb(23,104,120)'%3E%3Ctext x='74' y='62' fill-opacity='0.18'%3E.%3C/text%3E%3Ctext x='236' y='52' fill-opacity='0.22'%3E.%3C/text%3E%3Ctext x='368' y='118' fill-opacity='0.24'%3E+%3C/text%3E%3Ctext x='46' y='196' fill-opacity='0.20'%3E+%3C/text%3E%3Ctext x='188' y='224' fill-opacity='0.17'%3E.%3C/text%3E%3Ctext x='316' y='278' fill-opacity='0.20'%3E.%3C/text%3E%3Ctext x='128' y='342' fill-opacity='0.19'%3E.%3C/text%3E%3Ctext x='382' y='354' fill-opacity='0.25'%3E.%3C/text%3E%3C/g%3E%3C/svg%3E");
+
+	/* Note footer ASCII art */
+	--glyph-orbit-footer: rgba(143, 92, 20, 0.76);
+
+	/* ASCII decoration marks */
+	--glyph-orbit-mark: #847766;
+}
+
+:is(.theme-dark, .theme-light) {
 	/* --- Obsidian Core Background & Surface Variables --- */
 	--background-primary: var(--glyph-orbit-bg);
 	--background-primary-alt: var(--glyph-orbit-column-bg);
 	--background-secondary: var(--glyph-orbit-surface);
 	--background-secondary-alt: var(--glyph-orbit-surface-alt);
-	--background-modifier-hover: rgba(124, 198, 212, 0.1);
-	--background-modifier-active-hover: rgba(124, 198, 212, 0.16);
+	--background-modifier-hover: var(--glyph-orbit-hover);
+	--background-modifier-active-hover: var(--glyph-orbit-active-hover);
 	--background-modifier-border: var(--glyph-orbit-border);
 	--background-modifier-border-hover: var(--glyph-orbit-border-hover);
 	--background-modifier-border-focus: var(--glyph-orbit-amber);
 	--background-modifier-form-field: var(--glyph-orbit-surface);
-	--background-modifier-cover: rgba(6, 9, 19, 0.72);
-	--background-modifier-box-shadow: rgba(3, 5, 12, 0.55);
+	--background-modifier-cover: var(--glyph-orbit-cover);
+	--background-modifier-box-shadow: var(--glyph-orbit-shadow);
 	--background-modifier-error: var(--glyph-orbit-red);
-	--background-modifier-error-hover: #ec9292;
+	--background-modifier-error-hover: var(--glyph-orbit-red-hover);
 	--background-modifier-success: var(--glyph-orbit-green);
 	--divider-color: var(--glyph-orbit-border);
 	--divider-color-hover: var(--glyph-orbit-amber);
@@ -66,7 +150,7 @@
 	--text-normal: var(--glyph-orbit-text);
 	--text-muted: var(--glyph-orbit-text-muted);
 	--text-faint: var(--glyph-orbit-text-faint);
-	--text-on-accent: var(--glyph-orbit-bg);
+	--text-on-accent: var(--glyph-orbit-on-accent);
 	--text-on-accent-inverted: var(--glyph-orbit-text);
 	--text-error: var(--glyph-orbit-red);
 	--text-success: var(--glyph-orbit-green);
@@ -74,8 +158,8 @@
 	--text-accent: var(--glyph-orbit-amber);
 	--text-accent-hover: var(--glyph-orbit-amber-bright);
 	--text-selection: var(--glyph-orbit-selection);
-	--text-highlight-bg: rgba(223, 177, 107, 0.24);
-	--text-highlight-bg-active: rgba(223, 177, 107, 0.42);
+	--text-highlight-bg: var(--glyph-orbit-highlight-bg);
+	--text-highlight-bg-active: var(--glyph-orbit-highlight-bg-active);
 
 	/* --- Links & Interactive Accents --- */
 	--link-color: var(--glyph-orbit-cyan);
@@ -88,7 +172,7 @@
 	--interactive-hover: var(--glyph-orbit-surface-alt);
 	--interactive-accent: var(--glyph-orbit-amber);
 	--interactive-accent-hover: var(--glyph-orbit-amber-bright);
-	--interactive-accent-hsl: 36, 65%, 65%;
+	--interactive-accent-hsl: var(--glyph-orbit-accent-hsl);
 
 	/* --- Typography Accents (Headings, Bold, Tags, Blockquote) --- */
 	--h1-color: var(--glyph-orbit-amber-bright);
@@ -101,12 +185,12 @@
 	--italic-color: var(--glyph-orbit-text-italic);
 
 	--tag-color: var(--glyph-orbit-amber-bright);
-	--tag-background: rgba(223, 177, 107, 0.14);
-	--tag-background-hover: rgba(223, 177, 107, 0.24);
-	--tag-border-color: rgba(223, 177, 107, 0.28);
+	--tag-background: var(--glyph-orbit-tag-bg);
+	--tag-background-hover: var(--glyph-orbit-tag-bg-hover);
+	--tag-border-color: var(--glyph-orbit-tag-border);
 
 	--blockquote-border-color: var(--glyph-orbit-amber);
-	--blockquote-background-color: rgba(20, 28, 51, 0.65);
+	--blockquote-background-color: var(--glyph-orbit-blockquote-bg);
 
 	--checkbox-color: var(--glyph-orbit-amber);
 	--checkbox-color-hover: var(--glyph-orbit-amber-bright);
@@ -116,12 +200,12 @@
 	/* --- Code & Syntax --- */
 	--code-background: var(--glyph-orbit-code-bg);
 	--code-normal: var(--glyph-orbit-text);
-	--code-comment: #858ead;
+	--code-comment: var(--glyph-orbit-code-comment);
 	--code-function: var(--glyph-orbit-cyan);
 	--code-keyword: var(--glyph-orbit-amber);
 	--code-property: var(--glyph-orbit-cyan-bright);
 	--code-punctuation: var(--glyph-orbit-text-muted);
-	--code-string: #98c9a3;
+	--code-string: var(--glyph-orbit-code-string);
 	--code-tag: var(--glyph-orbit-amber-bright);
 	--code-value: var(--glyph-orbit-purple);
 	--code-operator: var(--glyph-orbit-text-muted);
@@ -137,12 +221,12 @@
 
 	/* --- Scrollbars --- */
 	--scrollbar-bg: transparent;
-	--scrollbar-thumb-bg: rgba(168, 173, 194, 0.22);
-	--scrollbar-active-thumb-bg: rgba(223, 177, 107, 0.42);
+	--scrollbar-thumb-bg: var(--glyph-orbit-scrollbar-thumb);
+	--scrollbar-active-thumb-bg: var(--glyph-orbit-scrollbar-thumb-active);
 }
 
 /* --- Single Backmost Background & Transparent Workspace Chrome --- */
-body.theme-dark {
+body:is(:is(.theme-dark, .theme-light), .theme-light) {
 	background-color: var(--glyph-orbit-bg);
 	background-image: var(--glyph-orbit-starfield);
 	background-repeat: repeat;
@@ -151,65 +235,65 @@ body.theme-dark {
 	isolation: isolate;
 }
 
-body.theme-dark.is-mobile {
+body.is-mobile:is(:is(.theme-dark, .theme-light), .theme-light) {
 	background-image: none;
 }
 
-.theme-dark .app-container,
-.theme-dark .horizontal-main-container {
+:is(.theme-dark, .theme-light) .app-container,
+:is(.theme-dark, .theme-light) .horizontal-main-container {
 	background-color: transparent;
 }
 
 /* Obsidian paints panes with these variables through selectors more specific than ours, so clear them inside the workspace */
-.theme-dark .horizontal-main-container,
-.theme-dark .workspace {
+:is(.theme-dark, .theme-light) .horizontal-main-container,
+:is(.theme-dark, .theme-light) .workspace {
 	--background-primary: transparent;
 	--background-secondary: transparent;
 }
 
-.theme-dark .workspace-leaf-content[data-type="canvas"] {
+:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="canvas"] {
 	--background-primary: var(--glyph-orbit-bg);
 	--background-secondary: var(--glyph-orbit-surface);
 }
 
-.theme-dark .workspace,
-.theme-dark .workspace-ribbon,
-.theme-dark .workspace-split,
-.theme-dark .workspace-split.mod-root,
-.theme-dark .workspace-split.mod-left-split,
-.theme-dark .workspace-split.mod-right-split,
-.theme-dark .workspace-tabs,
-.theme-dark .workspace-tab-container,
-.theme-dark .workspace-tab-header-container,
-.theme-dark .workspace-leaf,
-.theme-dark .workspace-leaf-content,
-.theme-dark .view-header,
-.theme-dark .view-content,
-.theme-dark .workspace-sidedock-vault-profile,
-.theme-dark .empty-state {
+:is(.theme-dark, .theme-light) .workspace,
+:is(.theme-dark, .theme-light) .workspace-ribbon,
+:is(.theme-dark, .theme-light) .workspace-split,
+:is(.theme-dark, .theme-light) .workspace-split.mod-root,
+:is(.theme-dark, .theme-light) .workspace-split.mod-left-split,
+:is(.theme-dark, .theme-light) .workspace-split.mod-right-split,
+:is(.theme-dark, .theme-light) .workspace-tabs,
+:is(.theme-dark, .theme-light) .workspace-tab-container,
+:is(.theme-dark, .theme-light) .workspace-tab-header-container,
+:is(.theme-dark, .theme-light) .workspace-leaf,
+:is(.theme-dark, .theme-light) .workspace-leaf-content,
+:is(.theme-dark, .theme-light) .view-header,
+:is(.theme-dark, .theme-light) .view-content,
+:is(.theme-dark, .theme-light) .workspace-sidedock-vault-profile,
+:is(.theme-dark, .theme-light) .empty-state {
 	background-color: transparent;
 }
 
-.theme-dark .workspace-tab-header.is-active {
+:is(.theme-dark, .theme-light) .workspace-tab-header.is-active {
 	background-color: var(--glyph-orbit-surface);
 }
 
 /* --- Opaque Blurred-Edge Reading Column --- */
-.theme-dark .markdown-source-view.mod-cm6,
-.theme-dark .markdown-source-view.mod-cm6 .cm-editor,
-.theme-dark .markdown-source-view.mod-cm6 .cm-gutters {
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-editor,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-gutters {
 	background-color: transparent;
 }
 
-.theme-dark .markdown-source-view.mod-cm6 .cm-scroller,
-.theme-dark .markdown-preview-view {
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-scroller,
+:is(.theme-dark, .theme-light) .markdown-preview-view {
 	background-color: transparent;
 	padding-top: 0;
 	padding-bottom: 0;
 }
 
-.theme-dark .markdown-source-view.mod-cm6 .cm-sizer,
-.theme-dark .markdown-preview-view .markdown-preview-sizer {
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-sizer,
+:is(.theme-dark, .theme-light) .markdown-preview-view .markdown-preview-sizer {
 	background-color: var(--glyph-orbit-column-bg);
 	box-shadow:
 		0 0 36px 16px var(--glyph-orbit-column-bg),
@@ -221,8 +305,8 @@ body.theme-dark.is-mobile {
 }
 
 /* Prevent oversized shadow and full-pane height inside embeds and popovers */
-.theme-dark .markdown-embed .markdown-preview-view .markdown-preview-sizer,
-.theme-dark .popover .markdown-preview-view .markdown-preview-sizer {
+:is(.theme-dark, .theme-light) .markdown-embed .markdown-preview-view .markdown-preview-sizer,
+:is(.theme-dark, .theme-light) .popover .markdown-preview-view .markdown-preview-sizer {
 	box-shadow: none;
 	min-height: 0;
 	padding-top: 0;
@@ -230,71 +314,71 @@ body.theme-dark.is-mobile {
 }
 
 /* --- Opaque Code Blocks & Tables --- */
-.theme-dark .markdown-rendered pre,
-.theme-dark .markdown-rendered code,
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock,
-.theme-dark .markdown-source-view.mod-cm6 .cm-inline-code {
+:is(.theme-dark, .theme-light) .markdown-rendered pre,
+:is(.theme-dark, .theme-light) .markdown-rendered code,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-codeblock,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-inline-code {
 	background-color: var(--code-background);
 }
 
-.theme-dark .markdown-rendered table,
-.theme-dark .cm-table-widget table {
+:is(.theme-dark, .theme-light) .markdown-rendered table,
+:is(.theme-dark, .theme-light) .cm-table-widget table {
 	background-color: var(--table-background);
 }
 
-.theme-dark .markdown-rendered th,
-.theme-dark .cm-table-widget th {
+:is(.theme-dark, .theme-light) .markdown-rendered th,
+:is(.theme-dark, .theme-light) .cm-table-widget th {
 	background-color: var(--table-header-background);
 }
 
-.theme-dark .markdown-rendered td,
-.theme-dark .cm-table-widget td {
+:is(.theme-dark, .theme-light) .markdown-rendered td,
+:is(.theme-dark, .theme-light) .cm-table-widget td {
 	background-color: var(--table-background);
 }
 
-.theme-dark .markdown-rendered tbody tr:nth-child(odd) td,
-.theme-dark .cm-table-widget tbody tr:nth-child(odd) td {
+:is(.theme-dark, .theme-light) .markdown-rendered tbody tr:nth-child(odd) td,
+:is(.theme-dark, .theme-light) .cm-table-widget tbody tr:nth-child(odd) td {
 	background-color: var(--table-row-odd-background);
 }
 
 /* --- Opaque Canvas View --- */
-.theme-dark .workspace-leaf-content[data-type="canvas"],
-.theme-dark .workspace-leaf-content[data-type="canvas"] .view-content,
-.theme-dark .canvas-wrapper {
+:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="canvas"],
+:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="canvas"] .view-content,
+:is(.theme-dark, .theme-light) .canvas-wrapper {
 	background-color: var(--glyph-orbit-bg);
 }
 
 /* --- Opaque Overlays, Settings, Modals, Menus & Chrome --- */
-.theme-dark .modal,
-.theme-dark .modal.mod-settings,
-.theme-dark .vertical-tab-content-container,
-.theme-dark .prompt,
-.theme-dark .suggestion-container,
-.theme-dark .menu,
-.theme-dark .popover,
-.theme-dark .hover-popover,
-.theme-dark .tooltip,
-.theme-dark .notice,
-.theme-dark .document-search-container {
+:is(.theme-dark, .theme-light) .modal,
+:is(.theme-dark, .theme-light) .modal.mod-settings,
+:is(.theme-dark, .theme-light) .vertical-tab-content-container,
+:is(.theme-dark, .theme-light) .prompt,
+:is(.theme-dark, .theme-light) .suggestion-container,
+:is(.theme-dark, .theme-light) .menu,
+:is(.theme-dark, .theme-light) .popover,
+:is(.theme-dark, .theme-light) .hover-popover,
+:is(.theme-dark, .theme-light) .tooltip,
+:is(.theme-dark, .theme-light) .notice,
+:is(.theme-dark, .theme-light) .document-search-container {
 	background-color: var(--glyph-orbit-surface);
 	border-color: var(--glyph-orbit-border);
 }
 
-.theme-dark .vertical-tab-header,
-.theme-dark .status-bar {
+:is(.theme-dark, .theme-light) .vertical-tab-header,
+:is(.theme-dark, .theme-light) .status-bar {
 	background-color: var(--glyph-orbit-bg);
 	border-color: var(--glyph-orbit-border);
 }
 
 /* Keep selected text visible inside the column */
-.theme-dark ::selection {
+:is(.theme-dark, .theme-light) ::selection {
 	background-color: var(--glyph-orbit-selection);
 }
 
 /* --- Background ASCII Art (Static, 3 layers: stars, ring, shaded planet) --- */
-body.theme-dark::before,
-body.theme-dark::after,
-.theme-dark .app-container::before {
+body:is(:is(.theme-dark, .theme-light), .theme-light)::before,
+body:is(:is(.theme-dark, .theme-light), .theme-light)::after,
+:is(.theme-dark, .theme-light) .app-container::before {
 	position: fixed;
 	right: 24px;
 	bottom: 28px;
@@ -311,20 +395,18 @@ body.theme-dark::after,
 	font-variant-ligatures: none;
 }
 
-body.theme-dark::before {
+body:is(:is(.theme-dark, .theme-light), .theme-light)::before {
 	color: var(--glyph-orbit-star);
-	text-shadow:
-		0 0 3px rgba(124, 198, 212, 0.35),
-		0 0 7px rgba(124, 198, 212, 0.16);
+	text-shadow: var(--glyph-orbit-star-shadow);
 	content: "                                                                                                          .             \A                                                                             *                             +             \A               +                                                                                                   .     \A                                     .                     .                                                             \A                                                                      +                                                  \A                                         .                .               .                       .                      \A                   .                                                   *                                                 \A                                 .                                                                                       \A         .                                                                                                            +  \A       .        .     .                                                         .                                        \A                             .                                                                                    +      \A                                                                .                                                        \A                                                                                                                      +  \A                 .           .                       .                                .          .                       \A      .                                                                                                  +               \A                                                                                                                         \A                                                .                                                                        \A                            +                 +                                                                          \A    .  .                    +                      +                                                                     \A                                                                                                                         \A                               +                                                                                         \A                                                                                                                         \A                                                                                                                         \A  .                    *                                                                                                 \A +                   *                                                                                                   \A                                                                                                                  .      \A                        .                                                                                                \A                                                                                                                      *  \A                                                                                                                   .     \A                                                                                                            .            \A                                                                                                                         \A               +                                                                                         .               \A                  +                                                                             .                        \A       .                                                                                           .                     \A                                                                                                                         \A                                .                                                                                        \A                          *                                                                                              \A                                       +             .                                                                   \A                                                                      .                   +                              \A                +          .                                                                                             \A                    +                    .                                                                               \A                                                                          .                                              \A                         *                                                   .                                           \A                                                                                                                         \A                                .                               .  .                                                     \A                                        *                         .                                                      ";
 }
 
-.theme-dark .app-container::before {
+:is(.theme-dark, .theme-light) .app-container::before {
 	color: var(--glyph-orbit-ring);
 	content: "                                                                                                                        \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                       .~~~~~~~~~~~~~~~~~~~~~......      \A                                                                                          =============    ~~~~~~~...    \A                                                                                          =--------==========  ~~~~~..   \A                                                                                                    ----======  ~~~~..   \A                                                                                                      ---=====  ~~~..    \A                                                   ..~                                                ---====  ~~~..     \A                                               ..~~~                                                 ---==== ~~~...      \A                                           ..~~~  ===                                              ---==== ~~~..         \A                                       ...~~~ ====--                                             --==== ~~~...           \A                                     ..~~~ ====---                                           ---==== ~~~..               \A                                  ..~~~~ ====--                                           --==== ~~~~..                  \A                                ..~~~~ ====---                                       ---==== ~~~~..                      \A                               ..~~~  ====---                                   --=====  ~~~...                          \A                              ..~~~~ ======---                           ---=====  ~~~~~..                               \A                             ...~~~~  =======------           ------=======  ~~~~~..                                     \A                              ...~~~~~   =========================   ~~~~~...                                            \A                               ....~~~~~~~~~~           ~~~~~~~~~.~..                                                    \A                                    .................~.....                                                              \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         ";
 }
 
-body.theme-dark::after {
+body:is(:is(.theme-dark, .theme-light), .theme-light)::after {
 	background-image: radial-gradient(
 		28% 36% at 54.7% 49.5%,
 		var(--glyph-orbit-planet-lit) 0%,
@@ -334,29 +416,27 @@ body.theme-dark::after {
 	-webkit-background-clip: text;
 	background-clip: text;
 	color: transparent;
-	filter:
-		drop-shadow(0 0 2px rgba(242, 204, 143, 0.22))
-		drop-shadow(0 0 6px rgba(223, 177, 107, 0.12));
+	filter: var(--glyph-orbit-planet-filter);
 	content: "                                                                                                                        \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                     ****++++=                                           \A                                                                ######*****+++==-::.                                     \A                                                             ##########**+++===---:::::                                  \A                                                           ##@#####****+++++++++=====--:.                                \A                                                         ######****************+++===--:.                                \A                                                        ***#########@@#####***+++===---::.                               \A                                                       *##@@@@@@@@@@@####****++++==--::..                                \A                                                      #@@@@@@@@@@######*****++==--:::..                                  \A                                                     ##@@@@@@@#######***+++==---::::::... ....                           \A                                                     ############***+++========------:::.......                          \A                                                     *####*****++++++++++++++====---:::........                          \A                                                     ++++++++++++*******++++===----:::....                               \A                                                     ==+++***********++++=====----::..                                   \A                                                     =+**********+++++++====--::..                                       \A                                                      +++++++++++++++===--::...                                          \A                                                       ==++++++===---::::                  .                             \A                                                        -===--                       ......                              \A                                                                               ...........                               \A                                                                     ................                                    \A                                                               ...............                                           \A                                                                  .....                                                  \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         \A                                                                                                                         ";
 }
 
 @media (max-width: 1100px) {
-	body.theme-dark::before,
-	body.theme-dark::after,
-	.theme-dark .app-container::before {
+	body:is(:is(.theme-dark, .theme-light), .theme-light)::before,
+	body:is(:is(.theme-dark, .theme-light), .theme-light)::after,
+	:is(.theme-dark, .theme-light) .app-container::before {
 		display: none;
 	}
 }
 
-body.theme-dark.is-mobile::before,
-body.theme-dark.is-mobile::after,
-.theme-dark.is-mobile .app-container::before {
+body.is-mobile:is(:is(.theme-dark, .theme-light), .theme-light)::before,
+body.is-mobile:is(:is(.theme-dark, .theme-light), .theme-light)::after,
+:is(:is(.theme-dark, .theme-light), .theme-light).is-mobile .app-container::before {
 	display: none;
 }
 
 /* --- Note Footer ASCII Art --- */
-.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer::after,
-.theme-dark .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller > .cm-sizer::after {
+:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer::after,
+:is(.theme-dark, .theme-light) .workspace-leaf-content[data-type="markdown"] > .view-content > .markdown-source-view.mod-cm6 > .cm-editor > .cm-scroller > .cm-sizer::after {
 	content: "         .    _____     *      \A             ,'@@#*+'.   .--.   \A        .  ,~ @##*+=- `~-' ,'   \A          (  ~======---..-'  +  \A           `-. `._____.'   .    \A                                \A    -- end of transmission --   ";
 	display: block;
 	flex-shrink: 0;
@@ -378,13 +458,13 @@ body.theme-dark.is-mobile::after,
 /* --- ASCII Marks: Headings, HR, Quote, Lists, Checkboxes --- */
 
 /* 1. Headings (# .. ###### in left margin, avoiding collapse arrow & active line) */
-.theme-dark .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
-.theme-dark .markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6).hmd-inactive-line:not(.cm-active) {
+:is(.theme-dark, .theme-light) .markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6).hmd-inactive-line:not(.cm-active) {
 	position: relative;
 }
 
-.theme-dark .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
-.theme-dark .markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6).hmd-inactive-line:not(.cm-active)::before {
+:is(.theme-dark, .theme-light) .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6).hmd-inactive-line:not(.cm-active)::before {
 	position: absolute;
 	right: calc(100% + 20px);
 	top: 50%;
@@ -400,39 +480,39 @@ body.theme-dark.is-mobile::after,
 	white-space: nowrap;
 }
 
-.theme-dark .markdown-rendered h1::before,
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1.hmd-inactive-line:not(.cm-active)::before {
+:is(.theme-dark, .theme-light) .markdown-rendered h1::before,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1.hmd-inactive-line:not(.cm-active)::before {
 	content: "#";
 }
 
-.theme-dark .markdown-rendered h2::before,
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2.hmd-inactive-line:not(.cm-active)::before {
+:is(.theme-dark, .theme-light) .markdown-rendered h2::before,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2.hmd-inactive-line:not(.cm-active)::before {
 	content: "##";
 }
 
-.theme-dark .markdown-rendered h3::before,
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3.hmd-inactive-line:not(.cm-active)::before {
+:is(.theme-dark, .theme-light) .markdown-rendered h3::before,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3.hmd-inactive-line:not(.cm-active)::before {
 	content: "###";
 }
 
-.theme-dark .markdown-rendered h4::before,
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4.hmd-inactive-line:not(.cm-active)::before {
+:is(.theme-dark, .theme-light) .markdown-rendered h4::before,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4.hmd-inactive-line:not(.cm-active)::before {
 	content: "####";
 }
 
-.theme-dark .markdown-rendered h5::before,
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5.hmd-inactive-line:not(.cm-active)::before {
+:is(.theme-dark, .theme-light) .markdown-rendered h5::before,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-5.hmd-inactive-line:not(.cm-active)::before {
 	content: "#####";
 }
 
-.theme-dark .markdown-rendered h6::before,
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6.hmd-inactive-line:not(.cm-active)::before {
+:is(.theme-dark, .theme-light) .markdown-rendered h6::before,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-6.hmd-inactive-line:not(.cm-active)::before {
 	content: "######";
 }
 
 /* Mobile left margins are narrow: tuck heading marks closer and tighter so they stay visible */
-.theme-dark.is-mobile .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
-.theme-dark.is-mobile .markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6).hmd-inactive-line:not(.cm-active)::before {
+:is(:is(.theme-dark, .theme-light), .theme-light).is-mobile .markdown-rendered :is(h1, h2, h3, h4, h5, h6)::before,
+:is(:is(.theme-dark, .theme-light), .theme-light).is-mobile .markdown-source-view.mod-cm6 .cm-line:is(.HyperMD-header-1, .HyperMD-header-2, .HyperMD-header-3, .HyperMD-header-4, .HyperMD-header-5, .HyperMD-header-6).hmd-inactive-line:not(.cm-active)::before {
 	right: 100%;
 	padding-right: 0.25em;
 	font-size: 9px;
@@ -440,14 +520,14 @@ body.theme-dark.is-mobile::after,
 }
 
 /* 2. Horizontal Rules (-=-=-=-... across line width) */
-.theme-dark .markdown-rendered hr {
+:is(.theme-dark, .theme-light) .markdown-rendered hr {
 	border: none;
 	background: none;
 	height: 1.4em;
 	overflow: hidden;
 }
 
-.theme-dark .markdown-rendered hr::after {
+:is(.theme-dark, .theme-light) .markdown-rendered hr::after {
 	content: "-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=";
 	display: block;
 	width: 100%;
@@ -461,18 +541,18 @@ body.theme-dark.is-mobile::after,
 	user-select: none;
 }
 
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-hr.hmd-inactive-line:not(.cm-active) {
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-hr.hmd-inactive-line:not(.cm-active) {
 	position: relative;
 	overflow: hidden;
 }
 
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-hr.hmd-inactive-line:not(.cm-active) hr {
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-hr.hmd-inactive-line:not(.cm-active) hr {
 	border-color: transparent;
 	background: none;
 	opacity: 0;
 }
 
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-hr.hmd-inactive-line:not(.cm-active)::after {
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-hr.hmd-inactive-line:not(.cm-active)::after {
 	content: "-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=";
 	position: absolute;
 	inset: 0;
@@ -488,12 +568,12 @@ body.theme-dark.is-mobile::after,
 }
 
 /* 3. Blockquotes (> marks replacing left border, per-line in both modes) */
-.theme-dark .markdown-rendered blockquote {
+:is(.theme-dark, .theme-light) .markdown-rendered blockquote {
 	position: relative;
 	border-inline-start: none;
 }
 
-.theme-dark .markdown-rendered blockquote::before {
+:is(.theme-dark, .theme-light) .markdown-rendered blockquote::before {
 	content: ">\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >";
 	position: absolute;
 	top: 0;
@@ -510,8 +590,8 @@ body.theme-dark.is-mobile::after,
 	user-select: none;
 }
 
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote.hmd-inactive-line:not(.cm-active)::before,
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote.hmd-inactive-line:not(.cm-active) .cm-blockquote-border::before {
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote.hmd-inactive-line:not(.cm-active)::before,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-quote.hmd-inactive-line:not(.cm-active) .cm-blockquote-border::before {
 	content: ">\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >\A >";
 	width: auto;
 	height: auto;
@@ -530,8 +610,8 @@ body.theme-dark.is-mobile::after,
 }
 
 /* 4. Unordered Lists (* / - / + by nesting depth; ordered lists stay unchanged) */
-.theme-dark .markdown-rendered .list-bullet::after,
-.theme-dark .markdown-source-view.mod-cm6 .list-bullet::after {
+:is(.theme-dark, .theme-light) .markdown-rendered .list-bullet::after,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .list-bullet::after {
 	content: "*";
 	width: auto;
 	height: auto;
@@ -545,19 +625,19 @@ body.theme-dark.is-mobile::after,
 	color: var(--glyph-orbit-mark);
 }
 
-.theme-dark .markdown-rendered ul ul > li > .list-bullet::after,
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line-2 .list-bullet::after {
+:is(.theme-dark, .theme-light) .markdown-rendered ul ul > li > .list-bullet::after,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line-2 .list-bullet::after {
 	content: "-";
 }
 
-.theme-dark .markdown-rendered ul ul ul > li > .list-bullet::after,
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line-3 .list-bullet::after,
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line-4 .list-bullet::after {
+:is(.theme-dark, .theme-light) .markdown-rendered ul ul ul > li > .list-bullet::after,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line-3 .list-bullet::after,
+:is(.theme-dark, .theme-light) .markdown-source-view.mod-cm6 .cm-line.HyperMD-list-line-4 .list-bullet::after {
 	content: "+";
 }
 
 /* 5. Checkboxes ([ ] / [x], leaving three-state-checkboxes [data-task="-"] untouched) */
-.theme-dark input[type="checkbox"].task-list-item-checkbox:not([data-task="-"]) {
+:is(.theme-dark, .theme-light) input[type="checkbox"].task-list-item-checkbox:not([data-task="-"]) {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -571,12 +651,12 @@ body.theme-dark.is-mobile::after,
 	vertical-align: middle;
 }
 
-.theme-dark input[type="checkbox"].task-list-item-checkbox:not([data-task="-"]):checked {
+:is(.theme-dark, .theme-light) input[type="checkbox"].task-list-item-checkbox:not([data-task="-"]):checked {
 	border: none;
 	background-color: transparent;
 }
 
-.theme-dark input[type="checkbox"].task-list-item-checkbox:not([data-task="-"])::after {
+:is(.theme-dark, .theme-light) input[type="checkbox"].task-list-item-checkbox:not([data-task="-"])::after {
 	content: "[ ]";
 	position: static;
 	display: inline;
@@ -596,7 +676,7 @@ body.theme-dark.is-mobile::after,
 	color: var(--glyph-orbit-mark);
 }
 
-.theme-dark input[type="checkbox"].task-list-item-checkbox:not([data-task="-"]):checked::after {
+:is(.theme-dark, .theme-light) input[type="checkbox"].task-list-item-checkbox:not([data-task="-"]):checked::after {
 	content: "[x]";
 	color: var(--glyph-orbit-footer);
 }
