@@ -8,6 +8,27 @@ export interface GridLayerOutput {
 	readonly color: string;
 }
 
+export interface GridColRange {
+	/** Inclusive starting column index. */
+	readonly startCol: number;
+	/** Exclusive ending column index. */
+	readonly endCol: number;
+}
+
+function clampCol(col: number, maxCols: number): number {
+	return Math.max(0, Math.min(maxCols, col));
+}
+
+function rangesEqual(a: GridColRange | null, b: GridColRange | null): boolean {
+	if (a === b) {
+		return true;
+	}
+	if (!a || !b) {
+		return false;
+	}
+	return a.startCol === b.startCol && a.endCol === b.endCol;
+}
+
 /**
  * Character-cell grid backed by an HTML5 2D canvas.
  * Keeps character buffer state separate from plugin lifecycle so scenes and layers can draw onto it.
@@ -23,6 +44,13 @@ export class AsciiGrid {
 	cellHeight = 20;
 	viewportWidth = 0;
 	viewportHeight = 0;
+
+	/** Column range occupied by the active note body, or null if unavailable. */
+	bodyRange: GridColRange | null = null;
+	/** Column range of the editor root split, or null to fall back to the full grid. */
+	workspaceRootRange: GridColRange | null = null;
+	/** Available right-side margin columns from body right edge (or root left) to root right edge. */
+	rightMarginRange: GridColRange = { startCol: 0, endCol: 0 };
 
 	private fontFamily = DEFAULT_FONT_FAMILY;
 	private cells: string[] = [];
@@ -74,6 +102,59 @@ export class AsciiGrid {
 		this.cells = new Array<string>(total).fill(" ");
 		this.compositeChars = new Array<string>(total).fill(" ");
 		this.compositeColors = new Array<string>(total).fill("");
+
+		this.setLayoutRanges(this.bodyRange, this.workspaceRootRange);
+	}
+
+	/**
+	 * Update the note body and workspace root column ranges and recompute `rightMarginRange`.
+	 * Returns `true` if any of the ranges changed.
+	 */
+	setLayoutRanges(
+		bodyRange: GridColRange | null,
+		workspaceRootRange: GridColRange | null,
+	): boolean {
+		const nextRoot = workspaceRootRange
+			? {
+					startCol: clampCol(Math.ceil(workspaceRootRange.startCol), this.cols),
+					endCol: Math.max(
+						clampCol(Math.ceil(workspaceRootRange.startCol), this.cols),
+						clampCol(Math.floor(workspaceRootRange.endCol), this.cols),
+					),
+				}
+			: null;
+
+		const nextBody = bodyRange
+			? {
+					startCol: clampCol(Math.floor(bodyRange.startCol), this.cols),
+					endCol: Math.max(
+						clampCol(Math.floor(bodyRange.startCol), this.cols),
+						clampCol(Math.ceil(bodyRange.endCol), this.cols),
+					),
+				}
+			: null;
+
+		const effectiveRoot = nextRoot ?? { startCol: 0, endCol: this.cols };
+		const nextRightMargin: GridColRange = nextBody
+			? {
+					startCol: Math.min(effectiveRoot.endCol, Math.max(effectiveRoot.startCol, nextBody.endCol)),
+					endCol: effectiveRoot.endCol,
+				}
+			: {
+					startCol: effectiveRoot.startCol,
+					endCol: effectiveRoot.endCol,
+				};
+
+		const changed =
+			!rangesEqual(this.bodyRange, nextBody) ||
+			!rangesEqual(this.workspaceRootRange, nextRoot) ||
+			!rangesEqual(this.rightMarginRange, nextRightMargin);
+
+		this.bodyRange = nextBody;
+		this.workspaceRootRange = nextRoot;
+		this.rightMarginRange = nextRightMargin;
+
+		return changed;
 	}
 
 	allocateBuffer(): string[] {

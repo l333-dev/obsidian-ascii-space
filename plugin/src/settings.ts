@@ -20,7 +20,7 @@ export const FPS_MAX = 15;
 
 export const DEFAULT_SETTINGS: GlyphOrbitSettings = {
 	enabled: true,
-	sceneId: "starfield",
+	sceneId: "ringed-planet",
 	opacity: 6,
 	speed: 1,
 	fps: 12,
