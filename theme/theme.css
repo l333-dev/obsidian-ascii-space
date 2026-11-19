@@ -27,9 +27,9 @@
 	--glyph-orbit-selection: rgba(124, 198, 212, 0.25);
 
 	/* Reserved for T9 background ASCII art */
-	--glyph-orbit-star: rgba(124, 198, 212, 0.22);
-	--glyph-orbit-planet: rgba(223, 177, 107, 0.2);
-	--glyph-orbit-ring: rgba(223, 177, 107, 0.28);
+	--glyph-orbit-star: rgba(124, 198, 212, 0.45);
+	--glyph-orbit-planet: rgba(223, 177, 107, 0.42);
+	--glyph-orbit-ring: rgba(223, 177, 107, 0.5);
 
 	/* --- Obsidian Core Background & Surface Variables --- */
 	--background-primary: var(--glyph-orbit-bg);
@@ -132,10 +132,25 @@
 /* --- Single Backmost Background & Transparent Workspace Chrome --- */
 body.theme-dark {
 	background-color: var(--glyph-orbit-bg);
+	/* Own stacking context: the z-index -1 art paints right above this background and below everything else in body */
+	isolation: isolate;
 }
 
-.theme-dark .app-container {
+.theme-dark .app-container,
+.theme-dark .horizontal-main-container {
 	background-color: transparent;
+}
+
+/* Obsidian paints panes with these variables through selectors more specific than ours, so clear them inside the workspace */
+.theme-dark .horizontal-main-container,
+.theme-dark .workspace {
+	--background-primary: transparent;
+	--background-secondary: transparent;
+}
+
+.theme-dark .workspace-leaf-content[data-type="canvas"] {
+	--background-primary: var(--glyph-orbit-bg);
+	--background-secondary: var(--glyph-orbit-surface);
 }
 
 .theme-dark .workspace,
