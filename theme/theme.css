@@ -64,6 +64,9 @@
 
 	/* Empty state ASCII art (T13) */
 	--glyph-orbit-empty-art: rgba(223, 177, 107, 0.72);
+
+	/* Sidebar ASCII art (T14) */
+	--glyph-orbit-sidebar-art: rgba(223, 177, 107, 0.45);
 }
 
 .theme-light {
@@ -130,6 +133,9 @@
 
 	/* Empty state ASCII art (T13) */
 	--glyph-orbit-empty-art: rgba(143, 92, 20, 0.8);
+
+	/* Sidebar ASCII art (T14) */
+	--glyph-orbit-sidebar-art: rgba(143, 92, 20, 0.65);
 }
 
 :is(.theme-dark, .theme-light) {
@@ -720,4 +726,38 @@ body.is-mobile:is(:is(.theme-dark, .theme-light), .theme-light)::after,
 body.is-mobile:is(.theme-dark, .theme-light) .empty-state-container::before {
 	content: "   *                   .    \A                           + \A           @@@#*===~~----~   \A        -=@@@##**+=:   ~--   \A  .  ~==~@@@@##*+-::.~--~    \A    -=~   ++++++=~~---       \A    ~===-~~~-==--~.        . \A                             \A     +                 *     ";
 	font-size: 10px;
+}
+
+/* --- Sidebar File Explorer ASCII Art --- */
+:is(.theme-dark, .theme-light) :is(.workspace-split.mod-left-split, .workspace-drawer) .workspace-leaf-content[data-type="file-explorer"] .nav-files-container {
+	display: flex;
+	flex-direction: column;
+}
+
+:is(.theme-dark, .theme-light) :is(.workspace-split.mod-left-split, .workspace-drawer) .workspace-leaf-content[data-type="file-explorer"] .nav-files-container > * {
+	flex-shrink: 0;
+}
+
+:is(.theme-dark, .theme-light) :is(.workspace-split.mod-left-split, .workspace-drawer) .workspace-leaf-content[data-type="file-explorer"] .nav-files-container::after {
+	content: "  *               .   \A          @@*==~~~~~ + \A       ~####*+=:  ~-~  \A .  ~=~*@@##*=-:.~-~   \A   ~=~  +*++~~--~      \A    ~~~~~=-...       . \A    +              *   ";
+	display: block;
+	flex-shrink: 0;
+	margin-top: auto;
+	padding-top: 1.5em;
+	white-space: pre;
+	text-align: center;
+	font-family: var(--font-monospace);
+	font-size: 10px;
+	font-weight: 400;
+	font-style: normal;
+	line-height: 1.2;
+	letter-spacing: 0;
+	font-variant-ligatures: none;
+	color: var(--glyph-orbit-sidebar-art);
+	pointer-events: none;
+	user-select: none;
+}
+
+body.is-mobile:is(.theme-dark, .theme-light) .workspace-drawer .workspace-leaf-content[data-type="file-explorer"] .nav-files-container::after {
+	font-size: 9.5px;
 }
