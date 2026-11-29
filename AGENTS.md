@@ -8,7 +8,7 @@
 
 - 名前：obsidian-ascii-space
 - 状態：一旦終了（2026-11-20、ユーザーの決定）
-- 記録の正本はこのリポジトリの `docs/ai/`。Vault（Uraniwa）の `02_Projects/AI主導/obsidian-ascii-space/` には案内のノートしかない。Vaultに進捗を書かない。
+- 記録の正本はこのリポジトリの `docs/ai/`。Vault（Uraniwa）には案内のノート `02_Projects/AI主導/obsidian-ascii-space.md` しかない。Vaultに進捗を書かない。
 - ユーザーの全体の状況は Vault の `05_Output/現状.md` にある。読めない環境では読まなくてよい。
 
 ## 記録の置き場所
